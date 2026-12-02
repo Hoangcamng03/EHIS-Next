@@ -161,7 +161,8 @@ export function VolunteerAvailability({
       try {
         await refresh(false, force);
         if (!cancelled) setError('');
-      } catch {
+      } catch (err) {
+        if (err instanceof Error && err.message === 'location-cancelled') return;
         if (!cancelled && refreshEpoch === epoch.current)
           setError('Chưa làm mới vị trí. Kiểm tra kết nối và bấm bật sẵn sàng lại.');
       } finally {
