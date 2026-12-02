@@ -1,5 +1,13 @@
 # EHIS — Lab notes
 
+## 2026-12-02 — hoàn tất APK 0.4.26 / code 24 và QR tải tương ứng
+
+- Theo xác nhận của chủ dự án sau khi kiểm thử ổn định 4 ca thực tế trên S22+, nâng phiên bản lên `0.4.26` / `versionCode 24` (commit `771f985`) gom trọn bản sửa crash Android `accessibilityRole="status"` (`d88074e`) và bỏ cảnh báo đỏ giả `location-cancelled` khi bấm Home (`2b9b553`). Không thay đổi billing, IAM, keystore hay tạo khóa mới.
+- Triển khai theo thứ tự Backend → EAS APK/QR → Firebase Hosting: Backend `0.4.26` deploy Vercel READY (`dpl_45f3La9AfkWSdDWMZSHv7z4KViMi`), `npm run cloud:probe` đạt. EAS build `ef4fba94-0840-4209-bf80-927feaa85ced` FINISHED từ source `771f985`, cho APK `https://expo.dev/artifacts/eas/26M1t_uxWEdHA4U1bemrPD_e9HT6k3wlD3RZgaRO7m0.apk`.
+- Đã tải và xác minh trực tiếp APK thật bằng `node scripts/verify-trial-apk.cjs`: `103,032,525` byte, SHA-256 `06b2381033f9609fec6a1f2aa0af577a25485660ac814e3426d01ae8eafa5f19`, package `com.hoangcamng.ehisnext`, `versionCode 24`, không quyền micro, có quyền rung và thông báo, `emergency_tone.wav` khớp byte trong `resources.arsc`, có `FirebaseMessagingService`, trỏ đúng cloud project/API; cập nhật đồng thời `releases.json` và QR PNG/SVG tại `frontend/web/public`.
+- `npm run cloud:build` và `npm run cloud:deploy-web` hoàn tất cả hai tên miền Hosting (`ehis-next-20261021-hc03.web.app` và `ehis-next-20261021-hc03-app.web.app`); `node scripts/verify-cloud-artifacts.cjs` đạt trọn 37 kiểm tra HTML/JS/CSS và 4 kiểm tra QR khớp byte với bản build local. Cập nhật [STATUS.md](STATUS.md), không ghi đè lịch sử cũ.
+- Lưu ý ranh giới kiểm chứng: luồng sửa lỗi đã được kiểm chứng thực tế trên S22+ qua OTA ở bản `0.4.25`; riêng file APK `0.4.26` vừa xuất bản chưa cài đè trực tiếp lên máy thật trong bước này.
+
 ## 2026-12-02 — sửa crash sau khi nhận ca trên Android (`accessibilityRole="status"`) và kiểm chứng trực tiếp trên S22+
 
 - Chủ dự án báo sau khi bấm Nhận ca trên Samsung S22+ (`0.4.25`), ứng dụng văng ra ngoài với thông báo hệ thống *"EHIS Next closed because this app has a bug"*, sau đó kết nối USB bật Developer/USB Debugging để truy vết trực tiếp.

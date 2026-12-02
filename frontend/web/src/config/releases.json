@@ -1,10 +1,10 @@
 {
   "android": {
-    "version": "0.4.25",
-    "apkUrl": "https://expo.dev/artifacts/eas/rtSlIwDB5NcVY9t8GbQkAeAbpddTikuW2HUctvHdXfk.apk",
-    "buildUrl": "https://expo.dev/accounts/ehiss-team/projects/ehis-next/builds/6f042cd6-8920-4bab-981c-9ba8f48b149c",
-    "qrTarget": "https://expo.dev/artifacts/eas/rtSlIwDB5NcVY9t8GbQkAeAbpddTikuW2HUctvHdXfk.apk",
-    "qrSha256": "47b4dadc57fa9e9a98cdf1fe04c1ecbc32f969743873cc0afc7cdee12de26887"
+    "version": "0.4.26",
+    "apkUrl": "https://expo.dev/artifacts/eas/26M1t_uxWEdHA4U1bemrPD_e9HT6k3wlD3RZgaRO7m0.apk",
+    "buildUrl": "https://expo.dev/accounts/ehiss-team/projects/ehis-next/builds/ef4fba94-0840-4209-bf80-927feaa85ced",
+    "qrTarget": "https://expo.dev/artifacts/eas/26M1t_uxWEdHA4U1bemrPD_e9HT6k3wlD3RZgaRO7m0.apk",
+    "qrSha256": "9944372def1bcefe046c35f6435004f6aab0ea3f417951a6266437a48f9a4a71"
   },
   "ios": {
     "testFlightUrl": null
