@@ -315,7 +315,7 @@ function IncidentAlert({
       {assigned && (
         <View style={styles.answers}>
           {!privateData && !error && (
-            <Text accessibilityRole="status">Đã nhận ca · Đang tải hồ sơ và điểm đến…</Text>
+            <Text accessibilityLiveRegion="polite">Đã nhận ca · Đang tải hồ sơ và điểm đến…</Text>
           )}
           {!!privateData?.patientProfile && (
             <Text style={styles.cardTitle}>{privateData.patientProfile.fullName}</Text>

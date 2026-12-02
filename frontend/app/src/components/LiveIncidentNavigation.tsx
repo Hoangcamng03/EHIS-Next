@@ -203,7 +203,7 @@ export const LiveIncidentNavigation = memo(function LiveIncidentNavigation({
         />
       )}
       {busy && (
-        <Text accessibilityRole="status" style={{ fontSize: 13 }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: 13 }}>
           Đang tính tuyến…
         </Text>
       )}
