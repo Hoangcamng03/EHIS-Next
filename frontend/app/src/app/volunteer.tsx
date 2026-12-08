@@ -40,6 +40,7 @@ import { formatClock, formatCountdown, formatDistance } from '../lib/alert-forma
 type Alert = {
   travelProgress?: TravelProgress | null;
   reportUpdatedAt?: { toMillis(): number };
+  arrivedAt?: { toMillis(): number };
   offerKind?: 'handover';
   handoverId?: string;
   incidentId: string;
@@ -48,6 +49,10 @@ type Alert = {
   locationRevision?: number;
   distanceMeters: number;
   answers: Answers | null;
+  patientClinical?: {
+    medicalConditions?: string[];
+    allergies?: string[];
+  } | null;
   offerExpiresAt?: { toMillis(): number };
 };
 type Details = {
@@ -100,6 +105,37 @@ const OfferSummary = memo(function OfferSummary({
     </View>
   );
 });
+function PatientClinicalPreview({
+  clinical,
+}: {
+  clinical?: { medicalConditions?: string[]; allergies?: string[] } | null;
+}) {
+  if (!clinical) return null;
+  const conditions = (clinical.medicalConditions || []).filter(Boolean);
+  const allergies = (clinical.allergies || []).filter(Boolean);
+  return (
+    <View
+      style={{
+        backgroundColor: '#fff7e6',
+        borderWidth: 1,
+        borderColor: '#d97706',
+        borderRadius: 10,
+        padding: 10,
+        gap: 4,
+      }}
+    >
+      <Text style={{ fontWeight: '700', color: '#7c2d12', fontSize: 14 }}>
+        Thông tin lâm sàng bệnh nhân tự khai
+      </Text>
+      <Text style={{ color: '#451a03', fontSize: 14 }}>
+        Tiền sử / bệnh nền: {conditions.length ? conditions.join('; ') : 'Chưa khai báo'}
+      </Text>
+      <Text style={{ color: '#451a03', fontSize: 14 }}>
+        Dị ứng: {allergies.length ? allergies.join(', ') : 'Chưa khai báo'}
+      </Text>
+    </View>
+  );
+}
 function Observation({ answers }: { answers: Answers | null }) {
   if (!answers) return <Text style={styles.note}>Chưa có thông tin bổ sung từ người báo.</Text>;
   const values = observationLabels(answers);
@@ -157,6 +193,29 @@ function IncidentAlert({
   const [detailAttempt, setDetailAttempt] = useState(0);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const autoCompletedRef = useRef<string | null>(null);
+  const arrivedAtMs = alert.arrivedAt?.toMillis?.() ?? null;
+  const autoCompleteRemainingSec =
+    alert.status === 'arrived' && arrivedAtMs !== null
+      ? Math.max(0, Math.ceil((arrivedAtMs + 30 * 60 * 1000 - now) / 1000))
+      : null;
+  useEffect(() => {
+    if (
+      !connected ||
+      alert.status !== 'arrived' ||
+      arrivedAtMs === null ||
+      now < arrivedAtMs + 30 * 60 * 1000 ||
+      autoCompletedRef.current === alert.incidentId
+    )
+      return;
+    autoCompletedRef.current = alert.incidentId;
+    void httpsCallable(firebaseClient().functions, 'finishIncident', { timeout: 15000 })({
+      incidentId: alert.incidentId,
+      outcome: 'completed',
+    }).catch(() => {
+      autoCompletedRef.current = null;
+    });
+  }, [connected, alert.status, alert.incidentId, arrivedAtMs, now]);
   useEffect(() => {
     if (!connected || !['accepted', 'arrived'].includes(alert.status)) return;
     let cancelled = false;
@@ -279,18 +338,21 @@ function IncidentAlert({
         </Text>
       )}
       {!terminal && !assigned && (
-        alert.answers ? (
-          <>
-            <Observation answers={alert.answers} />
+        <>
+          <PatientClinicalPreview clinical={alert.patientClinical} />
+          {alert.answers ? (
+            <>
+              <Observation answers={alert.answers} />
+              <Text style={[styles.note, { textAlign: 'center' }]}>
+                {`Cập nhật lần ${alert.reportRevision}${alert.reportUpdatedAt ? ' · ' + formatClock(alert.reportUpdatedAt.toMillis()) : ''}`}
+              </Text>
+            </>
+          ) : (
             <Text style={[styles.note, { textAlign: 'center' }]}>
-              {`Cập nhật lần ${alert.reportRevision}${alert.reportUpdatedAt ? ' · ' + formatClock(alert.reportUpdatedAt.toMillis()) : ''}`}
+              Chưa có thông tin bổ sung · Bạn có thể bấm Nhận ca ngay.
             </Text>
-          </>
-        ) : (
-          <Text style={[styles.note, { textAlign: 'center' }]}>
-            Chưa có thông tin bổ sung · Bạn có thể bấm Nhận ca ngay.
-          </Text>
-        )
+          )}
+        </>
       )}
       {alert.status === 'offered' && !offerExpired && (
         <>
@@ -475,6 +537,13 @@ function IncidentAlert({
             </Text>
           ) : null}
 
+          {autoCompleteRemainingSec !== null && (
+            <Text style={styles.note}>
+              {autoCompleteRemainingSec > 0
+                ? `Ca sẽ tự động hoàn tất sau 30 phút kể từ lúc báo đã đến nơi (còn khoảng ${Math.max(1, Math.ceil(autoCompleteRemainingSec / 60))} phút).`
+                : 'Đã đủ 30 phút sau khi đến nơi · Đang tự động hoàn tất ca…'}
+            </Text>
+          )}
           <ConfirmAction
             tone="complete"
             title="Hoàn tất ca hỗ trợ"

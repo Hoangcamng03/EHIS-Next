@@ -17,41 +17,17 @@ async function login(page: Page, account: { email: string; password: string }) {
   await page.getByLabel('Mật khẩu', { exact: true }).fill(account.password);
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
 }
-test('patient sees consent failure inside the confirmation and can cancel without changing sharing', async ({
+test('patient active card clearly states self-declared clinical info is always shared with volunteers', async ({
   page,
 }) => {
   await login(page, fixture.patient);
-  const toggle = page.getByRole('switch', { name: 'Chia sẻ hồ sơ khi được hỗ trợ', exact: true });
-  await expect(toggle).toHaveAttribute('aria-checked', 'true');
-  await toggle.click();
-  await page.route('**/updatePatientCardConsent', async (route) => {
-    if (route.request().method() === 'OPTIONS')
-      return route.fulfill({
-        status: 204,
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-headers': 'authorization,content-type',
-        },
-      });
-    await route.fulfill({
-      status: 400,
-      contentType: 'application/json',
-      headers: { 'access-control-allow-origin': '*' },
-      body: JSON.stringify({
-        error: { status: 'FAILED_PRECONDITION', message: 'Card has an active incident' },
-      }),
-    });
-  });
-  const confirm = page.getByRole('button', { name: 'Xác nhận dừng chia sẻ', exact: true });
-  const dialog = confirm.locator('..');
-  await confirm.click();
-  await expect(dialog.getByRole('alert')).toBeVisible();
+  await expect(
+    page.getByText(/Thông tin bệnh nền, dị ứng bạn tự khai sẽ luôn hiển thị cho tình nguyện viên/),
+  ).toBeVisible();
   await page.screenshot({
     path: path.join(screenshots, 'consent-error-visible.png'),
     animations: 'disabled',
   });
-  await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
-  await expect(toggle).toHaveAttribute('aria-checked', 'true');
 });
 test('patient emergency-contact shortcut scrolls directly to the contact fields', async ({
   page,

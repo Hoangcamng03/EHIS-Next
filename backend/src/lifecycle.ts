@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { FieldValue, getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { HttpsError } from 'firebase-functions/v2/https';
 import { identifier, objectValue } from './reportValidation';
+import { ARRIVED_AUTO_COMPLETE_MS } from './arrivedAutoComplete';
 import { parseSpecialties } from './specialties';
 import {
   checklistKeys,
@@ -330,14 +331,18 @@ export const markIncidentArrived = onCall('markIncidentArrived', async (request)
     if (value.status === 'arrived') return { status: 'arrived' };
     if (value.status !== 'accepted')
       throw new HttpsError('failed-precondition', 'Ca không ở trạng thái đang di chuyển.');
-    tx.update(ref, { status: 'arrived', arrivedAt: FieldValue.serverTimestamp() });
-    tx.update(db.doc(`volunteers/${uid}/alerts/${id}`), { status: 'arrived' });
+    const now = Date.now(),
+      arrivedAt = Timestamp.fromMillis(now),
+      arrivedAutoCompleteAt = Timestamp.fromMillis(now + ARRIVED_AUTO_COMPLETE_MS);
+    tx.update(ref, { status: 'arrived', arrivedAt, arrivedAutoCompleteAt });
+    tx.update(db.doc(`volunteers/${uid}/alerts/${id}`), { status: 'arrived', arrivedAt });
     tx.update(db.doc(`reporters/${value.reporterUid}/incidentStatuses/${id}`), {
       status: 'arrived',
+      arrivedAt,
     });
     tx.set(
       db.doc(`patients/${value.patientId}/incidentStatuses/${id}`),
-      { status: 'arrived' },
+      { status: 'arrived', arrivedAt },
       { merge: true },
     );
     return { status: 'arrived' };

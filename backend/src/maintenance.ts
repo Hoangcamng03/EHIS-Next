@@ -8,6 +8,7 @@ import {
 } from 'firebase-admin/firestore';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { flushPushJobs } from './pushJobs';
+import { isArrivedAutoCompleteDue, writeAutoCompletedIncident } from './arrivedAutoComplete';
 import { randomUUID } from 'node:crypto';
 
 export async function runMaintenance(now = Date.now()) {
@@ -16,6 +17,7 @@ export async function runMaintenance(now = Date.now()) {
     budgetMs = 35000;
   const counts = {
     expired: 0,
+    autoCompleted: 0,
     purged: 0,
     counters: 0,
     pushJobs: 0,
@@ -24,6 +26,7 @@ export async function runMaintenance(now = Date.now()) {
   };
   const remaining = {
     expired: false,
+    autoCompleted: false,
     purged: false,
     counters: false,
     pushJobs: false,
@@ -91,7 +94,7 @@ export async function runMaintenance(now = Date.now()) {
             for (const uid of value.invitedVolunteerIds || [])
               tx.set(
                 db.doc(`volunteers/${uid}/alerts/${snapshot.id}`),
-                { answers: FieldValue.delete() },
+                { answers: FieldValue.delete(), patientClinical: FieldValue.delete() },
                 { merge: true },
               );
             tx.update(candidate.ref, {
@@ -129,6 +132,36 @@ export async function runMaintenance(now = Date.now()) {
             });
           });
           counts.history++;
+        }),
+    );
+    await drain(
+      'autoCompleted',
+      db
+        .collection('incidents')
+        .where('arrivedAutoCompleteAt', '<=', Timestamp.fromMillis(now))
+        .orderBy('arrivedAutoCompleteAt')
+        .orderBy(FieldPath.documentId()),
+      50,
+      (docs) =>
+        transactions(docs, async (candidate) => {
+          const changed = await db.runTransaction(async (tx) => {
+            const snapshot = await tx.get(candidate.ref),
+              value = snapshot.data();
+            if (!value || !isArrivedAutoCompleteDue(value, now)) return false;
+            const [card, volunteer] = await Promise.all([
+              value.cardId ? tx.get(db.doc(`cards/${value.cardId}`)) : Promise.resolve(null),
+              value.acceptedBy
+                ? tx.get(db.doc(`volunteers/${value.acceptedBy}`))
+                : Promise.resolve(null),
+            ]);
+            writeAutoCompletedIncident(tx, db, snapshot.id, value, now, {
+              cardActiveIncidentId: card?.data()?.activeIncidentId,
+              volunteerActiveIncidentId: volunteer?.data()?.activeIncidentId,
+              clearVolunteerAvailability: true,
+            });
+            return true;
+          });
+          if (changed) counts.autoCompleted++;
         }),
     );
     await drain(

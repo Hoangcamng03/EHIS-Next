@@ -21,6 +21,7 @@ import {
   IncidentCreateConflict,
 } from './incidentCreateFlight';
 import { nextCardRequests } from './cardRequestBudget';
+import { isArrivedAutoCompleteDue, writeAutoCompletedIncident } from './arrivedAutoComplete';
 
 const incidentCreates = new IncidentCreateFlight();
 
@@ -96,6 +97,13 @@ export const createIncident = onCall('createIncident', async (request) => {
           throw new HttpsError('failed-precondition', 'Thẻ chưa có hồ sơ hợp lệ.');
         const now = Date.now();
         let expired: { id: string; reporterUid: string; invitedVolunteerIds: string[] } | undefined;
+        let autoCompleteActive:
+          | {
+              id: string;
+              value: FirebaseFirestore.DocumentData;
+              volunteerActiveIncidentId?: string | null;
+            }
+          | undefined;
         if (card.data()?.activeIncidentId) {
           const active = await tx.get(db.doc(`incidents/${card.data()!.activeIncidentId}`));
           if (
@@ -110,6 +118,15 @@ export const createIncident = onCall('createIncident', async (request) => {
                 id: active.id,
                 reporterUid: active.data()!.reporterUid,
                 invitedVolunteerIds: active.data()!.invitedVolunteerIds,
+              };
+            } else if (isArrivedAutoCompleteDue(active.data(), now)) {
+              const prevVolunteer = active.data()!.acceptedBy
+                ? await tx.get(db.doc(`volunteers/${active.data()!.acceptedBy}`))
+                : null;
+              autoCompleteActive = {
+                id: active.id,
+                value: active.data()!,
+                volunteerActiveIncidentId: prevVolunteer?.data()?.activeIncidentId ?? null,
               };
             } else if (active.data()!.reporterUid === uid) {
               tx.create(receiptRef, { incidentId: active.id, fingerprint });
@@ -208,6 +225,17 @@ export const createIncident = onCall('createIncident', async (request) => {
               status: 'expired',
             });
         }
+        if (autoCompleteActive) {
+          writeAutoCompletedIncident(tx, db, autoCompleteActive.id, autoCompleteActive.value, now, {
+            cardActiveIncidentId: card.data()?.activeIncidentId,
+            volunteerActiveIncidentId: autoCompleteActive.volunteerActiveIncidentId,
+            clearVolunteerAvailability: true,
+          });
+        }
+        const patientClinical = {
+          medicalConditions: patient.data()!.medicalConditions ?? [],
+          allergies: patient.data()!.allergies ?? [],
+        };
         tx.create(incidentRef, {
           reporterUid: uid,
           cardId: data.cardId,
@@ -220,18 +248,18 @@ export const createIncident = onCall('createIncident', async (request) => {
           offerExpiresAt,
           reportRevision: 0,
           requestFingerprint: fingerprint,
+          patientClinical,
         });
-        if (card.data()?.shareHistory === true)
-          tx.create(incidentRef.collection('private').doc('history'), {
-            consented: true,
-            fullName: patient.data()!.fullName,
-            medicalConditions: patient.data()!.medicalConditions ?? [],
-            allergies: patient.data()!.allergies ?? [],
-            answers: null,
-            reporterPresence:
-              data.locationSource === 'patient_pin' ? 'left_scene' : 'with_patient',
-            capturedAt: createdAt,
-          });
+        tx.create(incidentRef.collection('private').doc('history'), {
+          consented: true,
+          fullName: patient.data()!.fullName,
+          medicalConditions: patientClinical.medicalConditions,
+          allergies: patientClinical.allergies,
+          answers: null,
+          reporterPresence:
+            data.locationSource === 'patient_pin' ? 'left_scene' : 'with_patient',
+          capturedAt: createdAt,
+        });
         tx.create(receiptRef, { incidentId: id, fingerprint });
         tx.create(db.doc(`patients/${patient.id}/incidentStatuses/${id}`), {
           status: 'dispatching',
@@ -263,6 +291,7 @@ export const createIncident = onCall('createIncident', async (request) => {
             offerExpiresAt,
             reportRevision: 0,
             answers: null,
+            patientClinical,
           });
         }
         return { incidentId: id, status: 'dispatching', invitedCount: selected.length };
@@ -363,6 +392,7 @@ export const submitBystanderReport = onCall('submitBystanderReport', async (requ
         distanceMeters: Math.round(person.distance),
         reportRevision: revision,
         answers: data.answers,
+        patientClinical: incident.data()!.patientClinical ?? null,
       });
     }
     if (additions.people.length) {
@@ -683,6 +713,7 @@ export const updateIncidentLocation = onCall('updateIncidentLocation', async (re
       locationUpdatedAt: at,
       status: 'accepted',
       arrivedAt: FieldValue.delete(),
+      arrivedAutoCompleteAt: FieldValue.delete(),
       travelProgress,
       ...(!replacement && value.handover ? { handover: FieldValue.delete() } : {}),
     });
@@ -749,10 +780,26 @@ export const setVolunteerAvailability = onCall('setVolunteerAvailability', async
     const volunteer = await tx.get(ref);
     if (volunteer.data()?.verificationStatus !== 'approved')
       throw new HttpsError('permission-denied', 'TNV chưa được duyệt.');
-    if (data.available && volunteer.data()?.activeIncidentId)
-      throw new HttpsError('failed-precondition', 'Bạn đang phụ trách một ca.');
     const now = Date.now(),
       prior = volunteer.data()!;
+    let autoCompleteOwn:
+      | { id: string; value: FirebaseFirestore.DocumentData; cardActiveIncidentId?: string | null }
+      | undefined;
+    if (prior.activeIncidentId) {
+      const activeSnap = await tx.get(db.doc(`incidents/${prior.activeIncidentId}`));
+      if (activeSnap.exists && isArrivedAutoCompleteDue(activeSnap.data(), now)) {
+        const activeCard = activeSnap.data()!.cardId
+          ? await tx.get(db.doc(`cards/${activeSnap.data()!.cardId}`))
+          : null;
+        autoCompleteOwn = {
+          id: activeSnap.id,
+          value: activeSnap.data()!,
+          cardActiveIncidentId: activeCard?.data()?.activeIncidentId ?? null,
+        };
+      } else if (data.available) {
+        throw new HttpsError('failed-precondition', 'Bạn đang phụ trách một ca.');
+      }
+    }
     const shouldCatchUp =
       data.available &&
       data.location &&
@@ -765,8 +812,16 @@ export const setVolunteerAvailability = onCall('setVolunteerAvailability', async
       shouldCatchUp && data.location
         ? await offerPendingIncidents(tx, db, uid, data.location, now)
         : 0;
+    if (autoCompleteOwn) {
+      writeAutoCompletedIncident(tx, db, autoCompleteOwn.id, autoCompleteOwn.value, now, {
+        cardActiveIncidentId: autoCompleteOwn.cardActiveIncidentId,
+        volunteerActiveIncidentId: prior.activeIncidentId,
+        clearVolunteerAvailability: false,
+      });
+    }
     tx.update(ref, {
       isAvailable: data.available,
+      ...(autoCompleteOwn ? { activeIncidentId: null } : {}),
       lastSeenAt: FieldValue.serverTimestamp(),
       ...(data.location ? { location: data.location } : {}),
     });
@@ -824,6 +879,7 @@ export const finishIncident = onCall('finishIncident', async (request) => {
       closedAt: FieldValue.serverTimestamp(),
       purgeAfter: Timestamp.fromMillis(Date.now() + 86400000),
       historyPurgeAfter: Timestamp.fromMillis(Date.now() + 30 * 86400000),
+      arrivedAutoCompleteAt: FieldValue.delete(),
       closedBy: uid,
       travelProgress: null,
       handover: FieldValue.delete(),
@@ -869,11 +925,7 @@ export const getVolunteerIncidentDetails = onCall(
         throw new HttpsError('permission-denied', 'Chỉ TNV phụ trách ca được xem.');
       const report = await tx.get(db.doc(`incidents/${id}/private/reporter`));
       const location = await tx.get(db.doc(`incidents/${id}/private/location`));
-      const card = await tx.get(db.doc(`cards/${incident.data()!.cardId}`));
-      const patient =
-        card.data()?.shareProfile === true
-          ? await tx.get(db.doc(`patients/${incident.data()!.patientId}`))
-          : null;
+      const patient = await tx.get(db.doc(`patients/${incident.data()!.patientId}`));
       const profile = patient?.data();
       const destination = await tx.get(db.doc(`incidents/${id}/private/destination`));
       tx.create(db.collection('auditLogs').doc(), {
@@ -1017,6 +1069,7 @@ export const escalateIncident = onCall('escalateIncident', async (request) => {
         distanceMeters: Math.round(person.distance),
         reportRevision: Number(value.reportRevision || 0),
         answers: repSnap.data()?.answers ?? null,
+        patientClinical: value.patientClinical ?? null,
       });
       queuePush(tx, db, person.uid, id, 'request', pushRevision, value.offerExpiresAt);
     }

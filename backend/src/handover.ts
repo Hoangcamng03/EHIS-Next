@@ -266,6 +266,7 @@ export const proposeIncidentHandover = guardedCall('proposeIncidentHandover', as
       ),
       reportRevision: c!.reportRevision || 0,
       answers: report.data()?.answers || null,
+      patientClinical: c!.patientClinical ?? null,
     });
     tx.set(
       db.doc(`reporters/${c!.reporterUid}/incidentStatuses/${incidentId}`),

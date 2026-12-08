@@ -102,18 +102,9 @@ test('new patient signup routes directly to patient without choosing role again'
   await page.getByRole('button', { name: 'Phóng to mã QR', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Đóng mã QR', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Đóng mã QR', exact: true }).click();
-  const sharing = page.getByRole('switch', { name: 'Chia sẻ hồ sơ khi được hỗ trợ', exact: true });
-  await expect(sharing).toHaveAttribute('aria-checked', 'true');
-  await sharing.click();
-  await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
-  await expect(sharing).toHaveAttribute('aria-checked', 'true');
-  await sharing.click();
-  await page.getByRole('button', { name: 'Xác nhận dừng chia sẻ', exact: true }).click();
-  await expect(sharing).toHaveAttribute('aria-checked', 'false');
-  await sharing.click();
-  await page.getByRole('button', { name: 'Xác nhận chia sẻ', exact: true }).click();
-  await expect(sharing).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByRole('button', { name: 'Quay lại', exact: true })).toBeHidden();
+  await expect(
+    page.getByText(/Thông tin bệnh nền, dị ứng bạn tự khai sẽ luôn hiển thị cho tình nguyện viên/),
+  ).toBeVisible();
   await page.screenshot({ path: path.join(shots, 'patient-card.png') });
   expect(renderWarnings).toEqual([]);
 });

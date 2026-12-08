@@ -283,11 +283,13 @@ async function main() {
     reporter,
   );
   await allowed('acceptIncident', { incidentId: second.incidentId }, volunteer);
-  assert.equal(
-    (await allowed('getVolunteerIncidentDetails', { incidentId: second.incidentId }, volunteer))
-      .patientProfile,
-    null,
+  const secondDetails = await allowed(
+    'getVolunteerIncidentDetails',
+    { incidentId: second.incidentId },
+    volunteer,
   );
+  assert.ok(secondDetails.patientProfile?.fullName);
+  assert.ok(Array.isArray(secondDetails.patientProfile?.allergies));
   await allowed(
     'finishIncident',
     { incidentId: second.incidentId, outcome: 'completed' },

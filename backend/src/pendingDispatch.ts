@@ -38,13 +38,14 @@ export async function offerPendingIncidents(tx: Transaction, db: Firestore, uid:
       incidentId: item.id, status: 'offered', distanceMeters: Math.round(distance), createdAt: value.createdAt,
       offeredAt: Timestamp.fromMillis(now), offerExpiresAt: value.offerExpiresAt,
       reportRevision: value.reportRevision ?? 0, answers: report?.answers ?? null,
+      patientClinical: value.patientClinical ?? null,
     });
   }
   for(const {item,report,distance} of replacementMatches) {
     const c=item.data(),h=c.handover,targetUids=[...handoverTargets(h),uid],progress={...c.travelProgress,handoverStatus:'pending',handoverInvitedCount:targetUids.length,handoverExpiresAtMs:h.expiresAt.toMillis()};
     tx.update(item.ref,{'handover.targetUids':targetUids,'handover.targetUid':targetUids[0],invitedVolunteerIds:[...new Set([...(c.invitedVolunteerIds||[]),uid])],travelProgress:progress});
     tx.update(item.ref.collection('handoverRequests').doc(h.id),{targetUids,targetUid:targetUids[0]});
-    tx.set(db.doc('volunteers/'+uid+'/alerts/'+item.id),{incidentId:item.id,status:'offered',offerKind:'handover',handoverId:h.id,createdAt:Timestamp.fromMillis(now),offeredAt:Timestamp.fromMillis(now),offerExpiresAt:h.expiresAt,distanceMeters:Math.round(distance),reportRevision:c.reportRevision||0,locationRevision:c.locationRevision||0,answers:report?.answers||null});
+    tx.set(db.doc('volunteers/'+uid+'/alerts/'+item.id),{incidentId:item.id,status:'offered',offerKind:'handover',handoverId:h.id,createdAt:Timestamp.fromMillis(now),offeredAt:Timestamp.fromMillis(now),offerExpiresAt:h.expiresAt,distanceMeters:Math.round(distance),reportRevision:c.reportRevision||0,locationRevision:c.locationRevision||0,answers:report?.answers||null,patientClinical:c.patientClinical??null});
     tx.set(db.doc('volunteers/'+c.acceptedBy+'/alerts/'+item.id),{travelProgress:progress},{merge:true});
     for(const p of ['reporters/'+c.reporterUid+'/incidentStatuses/'+item.id,'patients/'+c.patientId+'/incidentStatuses/'+item.id])tx.set(db.doc(p),{handoverPending:true,travelProgress:progress},{merge:true});
     queuePush(tx,db,uid,item.id,'request',Number(c.handoverSequence||0),h.expiresAt,undefined,h.id);

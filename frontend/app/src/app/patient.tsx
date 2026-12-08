@@ -77,8 +77,6 @@ function PatientDashboard({ uid }: { uid: string }) {
   const [profileFailed, setProfileFailed] = useState(false),
     [profileAttempt, setProfileAttempt] = useState(0);
   const [expandedQr, setExpandedQr] = useState(false);
-  const [pendingConsent, setPendingConsent] = useState<boolean | null>(null);
-  const [consentError, setConsentError] = useState('');
   const [tab, setTab] = useState<'card' | 'profile' | 'history' | 'account'>('card');
   const [card, setCard] = useState<Card>(),
     [history, setHistory] = useState<History[]>([]);
@@ -359,20 +357,6 @@ function PatientDashboard({ uid }: { uid: string }) {
             </View>
           </Modal>
           {!validBase && <Text style={ui.error}>Chưa có địa chỉ trang báo hỗ trợ hợp lệ.</Text>}
-          {!card.shareProfile && (
-            <View style={{ gap: 8, padding: 10, backgroundColor: '#fff3d1', borderRadius: 10 }}>
-              <Text>TNV nhận ca chưa được xem hồ sơ sức khỏe của bạn.</Text>
-              <Button
-                title="Cho phép chia sẻ hồ sơ"
-                variant="secondary"
-                disabled={busy || !connected}
-                onPress={() => {
-                  setConsentError('');
-                  setPendingConsent(true);
-                }}
-              />
-            </View>
-          )}
         </>
       ) : (
         <>
@@ -460,91 +444,16 @@ function PatientDashboard({ uid }: { uid: string }) {
                   icon="people"
                   onPress={() => openProfile(true)}
                 />
-                <View style={{ paddingHorizontal: 10 }}>
-                  <ToggleRow
-                    label="Chia sẻ khi được hỗ trợ"
-                    accessibilityLabel="Chia sẻ hồ sơ khi được hỗ trợ"
-                    value={card.shareProfile}
-                    disabled={busy || !connected || !!active}
-                    onValueChange={(value) => {
-                      setConsentError('');
-                      setPendingConsent(value);
-                    }}
-                    right
-                  />
+                <View style={{ paddingHorizontal: 14, paddingVertical: 10 }}>
+                  <Text style={ui.body}>
+                    Thông tin bệnh nền, dị ứng bạn tự khai sẽ luôn hiển thị cho tình nguyện viên
+                    khi có yêu cầu hỗ trợ khẩn. Chỉ điền các mục bạn muốn chia sẻ.
+                  </Text>
                 </View>
               </View>
             )}
           </>
         )}
-        <Modal
-          visible={pendingConsent !== null}
-          transparent
-          animationType="fade"
-          onRequestClose={() => {
-            if (!busy) setPendingConsent(null);
-          }}
-        >
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: '#102c4588',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 24,
-            }}
-          >
-            <View style={ui.card}>
-              <Text style={ui.heading}>
-                {pendingConsent
-                  ? 'Cho phép TNV nhận ca xem hồ sơ?'
-                  : 'Dừng chia sẻ hồ sơ trong ca mới?'}
-              </Text>
-              <Text>
-                Tên, bệnh nền, dị ứng và liên hệ chỉ mở cho người được phân công. Lựa chọn lịch sử
-                30 ngày giữ riêng.
-              </Text>
-              <Button
-                title={pendingConsent ? 'Xác nhận chia sẻ' : 'Xác nhận dừng chia sẻ'}
-                loading={busy}
-                disabled={busy || !connected}
-                onPress={async () => {
-                  if (busy || !connected || pendingConsent === null) return;
-                  setBusy(true);
-                  setConsentError('');
-                  setFeedbackTarget('card');
-                  try {
-                    await httpsCallable(
-                      firebaseClient().functions,
-                      'updatePatientCardConsent',
-                    )({ shareProfile: pendingConsent });
-                    setPendingConsent(null);
-                  } catch (err) {
-                    setConsentError(readableError(err));
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              />
-              {!!consentError && (
-                <Text accessibilityRole="alert" style={ui.error}>
-                  {consentError}
-                </Text>
-              )}
-              {!connected && (
-                <Text accessibilityRole="alert" style={ui.error}>
-                  Chờ kết nối máy chủ. Chưa thể thay đổi chia sẻ.
-                </Text>
-              )}
-              <Button
-                title="Quay lại"
-                variant="secondary"
-                disabled={busy}
-                onPress={() => setPendingConsent(null)}
-              />
-            </View>
-          </View>
-        </Modal>
         {tab === 'profile' && (
           <View
             style={ui.card}
