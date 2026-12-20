@@ -1,19 +1,19 @@
 # EHIS — bản đang dùng và việc tiếp theo
 
-Cập nhật nội dung 20/12/2026 theo source `main`; mốc triển khai và nghiệm thu gần nhất là 09/12/2026. Đây là trang tra **hiện hành**. [Bắt đầu cho nhóm](START_HERE_DEMO.md) · [Tất cả tài liệu](README.md) · [Lab note](LAB_NOTES.md).
+Cập nhật 20/12/2026 theo bản phát hành Android **0.4.28 / code 26** (backend và luồng điều phối giữ nguyên 0.4.27). Đây là trang tra **hiện hành**. [Bắt đầu cho nhóm](START_HERE_DEMO.md) · [Tất cả tài liệu](README.md) · [Lab note](LAB_NOTES.md).
 
 ## 1. Phân biệt các bản
 
 | Lớp | Trạng thái xác minh | Cần biết |
 | --- | --- | --- |
-| Source | Bản Android **0.4.28 / code 26** đang chuẩn bị: sửa phần giải thích quyền xem hồ sơ trước khi tạo QR. Luồng điều phối và backend vẫn như 0.4.27 | Source mới chưa đồng nghĩa APK/web/máy đã cập nhật |
-| Backend cloud | **0.4.27** (`dpl_7nWRm3yDFC2XZYAVW6VSzenRPkC7`), `cloud:probe` PASS (khớp `apiRevision`/capabilities và từ chối 401) | Vercel Node 22 (`jose@5.9.6`, `api-contract.json`) |
-| Web đang bàn giao | **0.4.27** (09/12), đã đối chiếu 37 tệp HTML/JS/CSS + 4 lượt QR khớp byte trên cả 2 tên miền Hosting | Kiểm chứng cloud web/app khớp build |
-| Android tải hiện hành | **0.4.27 / code 25**, APK/QR đã xác minh (`103,031,621` byte, SHA-256 `7bbd2614...6f9a`) | **Đã cài trực tiếp lên S22+ (`SM_S906E`) qua USB** và chạy nghiệm thu ca mở/Home/vuốt đóng (0 crash) |
+| Source | `main`: bản Android **0.4.28 / code 26** (`198ec0d`, sửa phần giải thích quyền xem hồ sơ trước khi tạo QR và đồng bộ hướng dẫn nhóm). Luồng điều phối và backend giữ nguyên như 0.4.27 | Push source không tự cập nhật máy đã cài |
+| Backend cloud | **0.4.27** (`dpl_7nWRm3yDFC2XZYAVW6VSzenRPkC7`), `cloud:probe` PASS (khớp `apiRevision`/capabilities và từ chối 401) | Vercel Node 22 (`jose@5.9.6`, `api-contract.json`); không có thay đổi backend ở 0.4.28 |
+| Web đang bàn giao | **0.4.28** (20/12), đã đối chiếu 37 tệp HTML/JS/CSS + 4 lượt QR khớp byte trên cả 2 tên miền Hosting | Kiểm chứng cloud web/app khớp build |
+| Android tải hiện hành | **0.4.28 / code 26**, APK/QR đã xác minh (`103,031,737` byte, SHA-256 `f12da2ea...19b6`) | Đã xác minh cấu trúc APK và đồng bộ QR; chưa cài đè bản 0.4.28 lên điện thoại thật |
 | iPhone | Dùng app web qua trình duyệt | Chưa IPA/TestFlight; iOS native hoãn |
-| Thiết bị | Đã nghiệm thu trực tiếp **APK 0.4.27 / code 25** trên Samsung S22+ ngày 09/12 (pop-up tiền sử bệnh, FCM mở/Home/đóng app, khoảng cách 40 m / 180 m, cảnh báo người báo rời đi, 0 crash) | Vẫn là dữ liệu hư cấu, chưa thay cho pilot nhiều máy/lâm sàng |
+| Thiết bị | Đã nghiệm thu trực tiếp **APK 0.4.27 / code 25** trên Samsung S22+ ngày 09/12 (pop-up tiền sử bệnh, FCM mở/Home/đóng app, khoảng cách 40 m / 180 m, cảnh báo người báo rời đi, 0 crash) | Không suy trực tiếp kết quả 0.4.27 sang lượt cài mới APK 0.4.28 |
 
-**Tải:** [Trang APK và QR cố định](https://ehis-next-20261021-hc03.web.app/install) · [APK 0.4.27 đang phục vụ](https://expo.dev/artifacts/eas/r9sCUGcFbZBQQbFDJVit1bhpbIeb5I-RyY9sPccY4fM.apk) · [Bằng chứng bản hiện hành](LAB_NOTES.md#2026-12-09--hoàn-tất-apk-0427--code-25-cài-trực-tiếp-lên-s22-và-nghiệm-thu-thực-tế).
+**Tải:** [Trang APK và QR cố định](https://ehis-next-20261021-hc03.web.app/install) · [APK 0.4.28 đang phục vụ](https://expo.dev/artifacts/eas/hIiBkY8Ws1YJMCEUwyhWH3pFW9x4Ur658HGsvM0HXXA.apk) · [Bằng chứng nghiệm thu S22+ 0.4.27](LAB_NOTES.md#2026-12-09--hoàn-tất-apk-0427--code-25-cài-trực-tiếp-lên-s22-và-nghiệm-thu-thực-tế).
 
 **Mở hệ thống:** [App Patient/TNV](https://ehis-next-20261021-hc03-app.web.app) · [Website/người báo](https://ehis-next-20261021-hc03.web.app) · [Quản trị](https://ehis-next-20261021-hc03.web.app/admin).
 

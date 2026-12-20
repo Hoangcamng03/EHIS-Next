@@ -1,5 +1,13 @@
 # EHIS — Lab notes
 
+## 2026-12-20 — hoàn tất APK 0.4.28 / code 26, cập nhật Hosting và QR tải tương ứng
+
+- Theo xác nhận của chủ dự án, đẩy commit `198ec0d` lên `origin/main` (đồng bộ hướng dẫn nhóm và sửa câu giải thích trước khi tạo QR ở `patient.tsx`) và phát hành Android **0.4.28 / versionCode 26** khớp đúng bản thay đổi app. Không thay đổi backend (`0.4.27` `dpl_7nWRm3yDFC2XZYAVW6VSzenRPkC7`, `npm run cloud:probe` PASS), không thay billing, IAM hay keystore.
+- EAS build `9b1a6b4c-dd2d-4159-8644-869c4c8d3976` FINISHED từ source `198ec0d`, cho APK `https://expo.dev/artifacts/eas/hIiBkY8Ws1YJMCEUwyhWH3pFW9x4Ur658HGsvM0HXXA.apk`.
+- `node scripts/verify-trial-apk.cjs` tải và xác minh trực tiếp APK thật: `103,031,737` byte, SHA-256 `f12da2eafa2160269b6881acb56eed62ff7f58a2fc8d982bbf5aa01e957919b6`, package `com.hoangcamng.ehisnext`, `versionCode 26`, không quyền micro, có quyền rung và thông báo, `emergency_tone.wav` khớp byte trong `resources.arsc`, có `FirebaseMessagingService`, trỏ đúng cloud project/API; cập nhật đồng thời `releases.json` và QR PNG/SVG tại `frontend/web/public`.
+- `npm run cloud:build` và `npm run cloud:deploy-web` hoàn tất cả hai tên miền Hosting (`ehis-next-20261021-hc03.web.app` và `ehis-next-20261021-hc03-app.web.app`); `node scripts/verify-cloud-artifacts.cjs` đạt trọn 37 kiểm tra HTML/JS/CSS và 4 kiểm tra QR khớp byte với bản build local. Cập nhật [STATUS.md](STATUS.md), giữ nguyên lịch sử các bản trước.
+- Lưu ý ranh giới kiểm chứng: APK `0.4.28 / code 26` đã xác minh cấu trúc/artifact và đồng bộ web/QR; chưa quét QR hoặc cài đè bản `0.4.28` lên điện thoại thật trong lượt phát hành này (bằng chứng nghiệm thu máy thật gần nhất trên S22+ là bản `0.4.27` ngày 09/12).
+
 ## 2026-12-20 — đồng bộ nội dung dự án và hướng dẫn nhóm với bản 0.4.27
 
 - Rà soát source `main` sạch ở commit `841bd8d` cùng `app.json`, lab note phát hành 09/12 và các trang bắt đầu/trạng thái. Phát hiện trang link nhóm còn giới thiệu APK 0.4.23, trang cài điện thoại còn trỏ 0.4.21 và quy trình người giới thiệu đã bỏ; `STATUS.md` còn ghi bước phát hành và thử S22+ như việc chưa làm.
