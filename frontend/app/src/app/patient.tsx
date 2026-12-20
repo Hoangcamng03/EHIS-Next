@@ -372,9 +372,9 @@ function PatientDashboard({ uid }: { uid: string }) {
               : 'QR chứa liên kết thẻ, không chứa bệnh án.'}
           </Text>
           <Text style={ui.body}>
-            Hồ sơ đã lưu và tóm tắt ca (giữ 30 ngày, không lưu SĐT/tọa độ) sẽ tự động hiển thị cho
-            TNV được phân công khi có ca hỗ trợ. Người quét QR không xem được hồ sơ; bạn có thể tắt
-            chia sẻ trên thẻ sau khi tạo.
+            Khi có yêu cầu hỗ trợ, tình nguyện viên được mời sẽ thấy bệnh nền và dị ứng bạn đã
+            lưu. Người nhận ca mới xem được họ tên và liên hệ khẩn cấp. Người quét QR không thấy
+            hồ sơ. Tóm tắt ca được giữ 30 ngày, không lưu số điện thoại người báo hoặc tọa độ.
           </Text>
           <Button
             loading={operation === 'issue'}

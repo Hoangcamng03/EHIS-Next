@@ -1,6 +1,6 @@
 # Cài trên điện thoại — dành cho người sử dụng thử
 
-**Android mới nhất: [APK 0.4.21/code19](https://expo.dev/artifacts/eas/uwcKeQiNQrGIoESYhgcQxChZpNcNnsRY83OHxhBR34U.apk)**. Cài đè sau khi hoàn tất ca và tắt Sẵn sàng; giữ dữ liệu đăng nhập. [Bằng chứng21 và phần còn thiếu](https://github.com/Hoangcamng03/EHIS-Next/blob/c2bef1cfc2c3b823d19c2525303e447bc6793c22/docs/testing/verification/VERIFICATION_V0_4_21.md). Artifact đã kiểm tra, chưa nghiệm thu21 trên máy thật. [QR tải app](../../frontend/web/public/ehis-download-qr.png).
+**Android hiện hành: [trang APK và QR 0.4.27 / code 25](https://ehis-next-20261021-hc03.web.app/install).** [Tải APK trực tiếp](https://expo.dev/artifacts/eas/r9sCUGcFbZBQQbFDJVit1bhpbIeb5I-RyY9sPccY4fM.apk). Cài đè sau khi hoàn tất ca và tắt Sẵn sàng; giữ dữ liệu đăng nhập. Bản này đã được cài và kiểm tra trên Samsung S22+ ngày 09/12/2026; [phạm vi kiểm chứng và phần còn thiếu](../STATUS.md). [QR tải app](../../frontend/web/public/ehis-download-qr.png).
 
 ## 1. Chọn cách mở
 
@@ -14,7 +14,7 @@ Tra cứu [STATUS](../STATUS.md) trước khi dùng tài liệu/ảnh phiên b�
 
 ## 2. Chuẩn bị sử dụng
 
-Internet; tài khoản được phân; Patient có QR; TNV đã duyệt, cho phép vị trí, bật sẵn sàng và thử chuông. Giữ màn TNV mở khi diễn tập. App độc lập không cần Expo Go/laptop; chưa có bản đồ hoặc gửi/nhận ca offline.
+Internet; tài khoản được phân; bệnh nhân có QR; tình nguyện viên đã duyệt, cho phép vị trí, bật sẵn sàng và thử chuông. Kiểm tra thông báo khi mở app, bấm Home/khóa và vuốt đóng trên đúng máy sẽ dùng. App độc lập không cần Expo Go/laptop; bản đồ và gửi/nhận ca cần mạng.
 
 ## 3. Chạy và nghiệm thu
 
@@ -22,6 +22,6 @@ Internet; tài khoản được phân; Patient có QR; TNV đã duyệt, cho ph�
 
 ## 4. Mức sẵn sàng
 
-Đây là diễn tập phần mềm với dữ liệu giả, chưa vận hành cấp cứu thật. Các bài thiết bị/nhận nền và điều kiện bảo mật/chuyên môn còn mở tại [STATUS](../STATUS.md). Không coi việc bỏ chữ demo hoặc có link APK là nghiệm thu vận hành.
+Đây là diễn tập phần mềm với dữ liệu hư cấu, chưa vận hành cấp cứu thật. S22+ đã qua một số bài nhận thông báo nền; thử nhiều thiết bị, điều kiện mạng và xác minh năng lực tình nguyện viên vẫn còn mở tại [STATUS](../STATUS.md). Có link APK không đồng nghĩa đã nghiệm thu vận hành tại một tổ chức y tế.
 
 Người phát hành đọc [MOBILE_RELEASES](MOBILE_RELEASES.md). Bối cảnh và mốc cũ: [PHONE_INSTALL_AND_LAUNCH_HISTORY](https://github.com/Hoangcamng03/EHIS-Next/blob/f921d33/docs/PHONE_INSTALL_AND_LAUNCH_HISTORY.md); các hướng dẫn tính năng cũ ở đó không áp dụng lại vào bản hiện hành.

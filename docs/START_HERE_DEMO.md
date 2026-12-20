@@ -1,6 +1,6 @@
 # EHIS — thành viên mới bắt đầu từ đây
 
-Cập nhật 26/10/2026. Dành cho cả thành viên chưa rành lập trình. [Trang link chung của nhóm](demo/TEAM_LINKS.md) · [Danh mục đầy đủ theo tám nhóm](README.md) · [Tra phiên bản](STATUS.md).
+Cập nhật nội dung 20/12/2026; bản phần mềm được xác minh gần nhất ngày 09/12/2026. Dành cho cả thành viên chưa rành lập trình. [Trang link chung của nhóm](demo/TEAM_LINKS.md) · [Danh mục đầy đủ theo tám nhóm](README.md) · [Tra phiên bản](STATUS.md).
 
 **Thứ tự đọc trang này:** [1. Mục tiêu](#muc-tieu) → [2. Hiểu hệ thống](#he-thong) → [3. Chuẩn bị](#chuan-bi) → [4. Chạy demo](#chay-demo) → [5. Kiểm tra](#kiem-tra) → [6. Làm tiếp](#lam-tiep).
 
@@ -44,7 +44,7 @@ flowchart LR
 - **Đã gửi** nghĩa là máy chủ đã nhận, chưa có nghĩa TNV đã nhận hoặc đã đến.
 - **Đang lên đường** do TNV xác nhận, không bảo đảm giờ đến. Khi người báo gửi bổ sung, app TNV hiện số bản mới; xác nhận app tải không đồng nghĩa con người đã đọc. [Giải thích tiến độ/câu trả lời](operations/REPORT_UPDATES_AND_ARRIVAL.md).
 - QR không chứa bệnh án hay vị trí trực tiếp. Điểm hỗ trợ lấy từ thiết bị người báo khi họ xác nhận đang cạnh bệnh nhân.
-- Người báo không xem hồ sơ y tế; chỉ TNV đúng ca, sau khi nhận và theo lựa chọn chia sẻ của Patient, mới được xem thông tin riêng.
+- Người báo không xem hồ sơ y tế. Tình nguyện viên được mời thấy bệnh nền và dị ứng tự khai; chỉ người nhận ca mới xem họ tên và liên hệ khẩn cấp. Trên điện thoại khóa, thông báo chỉ hiện nội dung chung.
 - Hai TNV tranh một ca: chỉ một người được nhận. Không dùng chung một tài khoản cho hai người để thử tranh ca.
 
 ### 2.3. Nền tảng dùng để làm gì?
@@ -64,7 +64,7 @@ Người demo chỉ cần app/web và tài khoản được cấp, không cần 
 
 ### 3.1. Lấy đúng tài khoản
 
-**[Mở bảng tài khoản, quy trình và trường hợp kiểm thử duy nhất](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md)**. Chọn đúng nhóm bệnh nhân, TNV đã duyệt, TNV chờ duyệt, quản trị hoặc người giới thiệu trong bảng đó.
+**[Mở bảng tài khoản, quy trình và trường hợp kiểm thử duy nhất](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md)**. Chọn đúng nhóm bệnh nhân, tình nguyện viên đã duyệt hoặc chờ duyệt, và quản trị. Quản trị duyệt trực tiếp; không có bước người giới thiệu.
 
 Trạng thái được đối chiếu trong bảng riêng; sau khi nhóm duyệt tài khoản hoặc thay dữ liệu, cập nhật ngay tại đó. Email/mật khẩu nằm trong repo riêng tư, không có ở trang public này. Tài khoản GitHub để đọc tài liệu khác tài khoản EHIS để đăng nhập app.
 
@@ -75,8 +75,8 @@ Email `.test` là giả, không nhận thư Quên mật khẩu/xác minh. Tài k
 ### 3.2. Kiểm tra thiết bị trước buổi thử
 
 - Internet, một laptop và từ hai Android. Dùng bản HTTPS cloud; không nhập localhost trên điện thoại, không cần chạy PowerShell/Expo Go hoặc cài Firebase để tham gia demo.
-- Nếu cài APK: tải ở trang cài trên, kiểm tra số phiên bản trong app. Nếu bị chặn, ghi cảnh báo và dùng web để thử giao diện; phần APK vẫn chưa được nghiệm thu. Không tắt Play Protect để bỏ qua cảnh báo.
-- Bật dịch vụ vị trí và cho phép vị trí cho app/trình duyệt khi được hỏi. TNV thử chuông trước; giữ màn TNV mở phía trước. Chưa bảo đảm nhận khi khóa máy/đưa nền.
+- Nếu cài APK: tải ở trang cài trên, kiểm tra số phiên bản trong app. Bản 0.4.27 đã được thử trên một Samsung S22+; mỗi thiết bị khác vẫn cần kiểm tra cài đặt, GPS và thông báo riêng. Nếu bị chặn, ghi cảnh báo; không tắt Play Protect để bỏ qua cảnh báo.
+- Bật dịch vụ vị trí và cho phép vị trí cho app/trình duyệt khi được hỏi. Tình nguyện viên thử chuông trước. Bản 0.4.27 đã nhận thông báo khi mở, bấm Home và vuốt đóng trên S22+; không suy kết quả này cho mọi máy Android.
 - Các bên đứng gần nhau trong khu thử, ngồi đủ xa để nghe thiết bị nào reo. Người báo phải đứng cạnh bệnh nhân giả; không lái xe khi thao tác.
 - Chỉ dữ liệu giả, không đưa mật khẩu, số liên lạc thật hay vị trí chính xác vào ảnh/slide public. Một người quan sát và ghi kết quả, không phải cả bốn người cùng bấm.
 
@@ -87,9 +87,9 @@ Email `.test` là giả, không nhận thư Quên mật khẩu/xác minh. Tài k
 ## 4. Phân vai và chạy một vòng hoàn chỉnh
 
 1. Mở [quy trình và trường hợp kiểm thử](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md), phân rõ người đóng Patient, người báo, TNV và người quan sát. Nếu chỉ hai Android, dùng cách bố trí laptop đã ghi trong runbook.
-2. Kiểm tra Patient có QR; TNV đúng tài khoản, được duyệt, thử chuông và bật sẵn sàng **trước khi người báo gửi**.
+2. Kiểm tra bệnh nhân có QR; tình nguyện viên đúng tài khoản, được duyệt, thử chuông và bật sẵn sàng **trước khi người báo gửi**.
 3. Người báo quét QR, xác nhận đang cạnh bệnh nhân giả và gửi. Chỉ chuyển sang bảng hỏi sau khi backend xác nhận; phone là tùy chọn.
-4. TNV nhận cảnh báo, bấm nhận ca, xem bản đồ/thông tin được phép, xác nhận đến và kết thúc theo đúng nút của bản đang dùng.
+4. Tình nguyện viên nhận cảnh báo, xem bệnh nền/dị ứng tự khai, bấm nhận ca, xem bản đồ và hồ sơ chi tiết, xác nhận lên đường, đến nơi rồi kết thúc. Nếu đã báo đến nơi mà quên kết thúc, hệ thống tự hoàn tất sau 30 phút; kiểm tra trạng thái thực tế trước khi mở ca khác.
 5. Người quan sát đối chiếu trạng thái giữa các màn; kết thúc ca rồi tắt sẵn sàng. Không xóa dữ liệu dùng chung để tự đặt lại buổi demo.
 
 **Checkpoint:** ca đi từ gửi → nhận → đến → kết thúc; các bên thấy cùng kết quả, không còn ca thử đang hoạt động. Runbook có từng thao tác và kết quả cần thấy.

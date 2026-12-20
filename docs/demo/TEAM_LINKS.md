@@ -6,13 +6,13 @@
 
 Gửi link trang này cho thành viên mới. Đọc từ mục 1 đến 4 để hiểu và chạy demo; các mục sau dùng khi cần kiểm thử, góp ý hoặc sửa code. Các link source đều dùng main. Không cần tài khoản Firebase/Vercel/Expo hoặc cài môi trường lập trình để tham gia demo cloud.
 
-[Cải thiện mới và ảnh UI12/11](../testing/verification/PRODUCT_REVIEW_2026_11_12.md): đọc mục đã sửa, kết quả local và những phần chưa bật trên tài khoản miễn phí. Ảnh của các bộ trước giữ làm lịch sử, không đại diện bố cục mới.
+[Trạng thái hiện hành](../STATUS.md) ghi riêng bản đã phát hành, kiểm tra trên điện thoại và phần còn mở. [Ảnh giao diện](../assets/README.md) là ảnh mobile web tham khảo; không dùng thay bằng chứng APK 0.4.27 trên S22+.
 
-[Ảnh flow lịch sử trước tinh chỉnh UI](https://github.com/Hoangcamng03/EHIS-Next/blob/c2bef1cfc2c3b823d19c2525303e447bc6793c22/docs/demo/ORDERED_FLOWS_2026_11_12.md): đăng ký từng vai trò, duyệt người giới thiệu/TNV và bốn trường hợp hỗ trợ. Mỗi ảnh có thao tác, quan sát và câu dẫn cho presentation. Bộ đầy đủ chạy local; bằng chứng cloud đối chiếu riêng trong tài liệu.
+[Flow thao tác hiện hành](../START_HERE_DEMO.md#he-thong) và [bảng tài khoản/kịch bản của nhóm](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md) là hai điểm bắt đầu. Ảnh flow cũ có bước người giới thiệu chỉ giữ trong lịch sử Git, không dùng để hướng dẫn bản hiện hành.
 
 [Bộ dữ liệu và UAT cloud mới11/11](../testing/verification/CLOUD_UAT_2026_11_11.md) · [Tài khoản UAT riêng](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md). Ảnh mới dùng hồ sơ hư cấu trên Firebase thật; tra phần chưa thử trước khi báo cáo nghiệm thu.
 
-> **Bản Android mới nhất: 0.4.23 / code 21 (19/11/2026).** [Tải APK](https://expo.dev/artifacts/eas/x5jIiZ7-dRt8eMQF5M4Kc_sVOH-E3YSLa_Xq02s6_90.apk) · [QR tải](../../frontend/web/public/ehis-download-qr.png) · [Bằng chứng và phần chưa thử](../testing/verification/VERIFICATION_V0_4_23.md). Đã xác minh tệp APK; chưa nghiệm thu trên điện thoại. Hoàn tất ca và tắt Sẵn sàng trước khi cài đè; không gỡ app/xóa dữ liệu. iPhone dùng bản web, không cài APK.
+> **Bản Android hiện hành: 0.4.27 / code 25.** [Trang cài và QR](https://ehis-next-20261021-hc03.web.app/install) · [APK trực tiếp](https://expo.dev/artifacts/eas/r9sCUGcFbZBQQbFDJVit1bhpbIeb5I-RyY9sPccY4fM.apk) · [Phạm vi nghiệm thu S22+](../STATUS.md). Hoàn tất ca và tắt Sẵn sàng trước khi cài đè; không gỡ app/xóa dữ liệu. iPhone dùng bản web, không cài APK.
 
 ## 1. Bắt đầu theo thứ tự
 
@@ -34,7 +34,6 @@ Checkpoint: mỗi người nói được vai trò mình, mở đúng màn hình 
 | [Trang cài APK Android](https://ehis-next-20261021-hc03.web.app/install) | Người cài app Android | APK độc lập, không cần Expo Go; số bản đang bàn giao tra STATUS |
 | [Website người qua đường](https://ehis-next-20261021-hc03.web.app) | Xem trang giới thiệu | Để báo một bệnh nhân cụ thể, quét QR đang hoạt động; trang chủ không thay QR |
 | [Web quản trị](https://ehis-next-20261021-hc03.web.app/admin) | A1 / người được cấp quyền admin | Duyệt TNV khi chạy bài ứng tuyển; chọn vai trò không tự cấp quyền |
-| [Người giới thiệu](https://ehis-next-20261021-hc03.web.app/referrer) | Người quản lý đơn vị đã được EHIS xác minh | Đăng nhập tài khoản riêng, kiểm tra checklist của TNV được giao; [đọc quy trình](../operations/VOLUNTEER_VERIFICATION.md) |
 | [Cách dùng trên điện thoại](../operations/PHONE_INSTALL_AND_LAUNCH.md) | Android, iPhone/iPad | iPhone hiện dùng web, có thể thêm biểu tượng lên màn hình chính; chưa IPA/TestFlight |
 | [Bảng tài khoản riêng tư](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md) | Chủ dự án và thành viên được cấp quyền | Chứa email/mật khẩu/QR thử; không đưa vào slide, Issue hoặc ảnh public |
 
@@ -57,10 +56,10 @@ Hai TNV cùng lúc cần hai phiên độc lập và thêm nơi báo tin. Không
 2. **Sẵn sàng:** B dùng V1 đã duyệt, bật sẵn sàng trước khi C gửi, thử chuông và giữ màn TNV mở.
 3. **Báo:** C quét QR P1, xác nhận đang cạnh bệnh nhân giả, bấm gửi. Chờ máy chủ xác nhận rồi mới coi là đã gửi; đây chưa phải TNV đã nhận.
 4. **Bổ sung:** C trả lời ba câu quan sát, có thể bỏ phone. B thấy thông tin cập nhật của cùng ca.
-5. **Tiếp nhận:** B nhận ca, xem hồ sơ theo quyền chia sẻ và tuyến trong app; xác nhận đến nơi rồi kết thúc.
+5. **Tiếp nhận:** B thấy bệnh nền/dị ứng tự khai trên lời mời, nhận ca để xem tên/liên hệ và tuyến trong app; xác nhận lên đường, đến nơi rồi kết thúc.
 6. **Đối chiếu:** A/C thấy trạng thái ca đã kết thúc, B không còn xem thông tin riêng của ca. Tắt sẵn sàng, ghi kết quả; không xóa Firestore để đặt lại demo.
 
-Tập một vòng theo [runbook](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md) trước, rồi mới thêm tình huống tranh ca/mất mạng. Không dùng hồ sơ thật. GPS/chuông/rung phải kiểm tra từng máy; giữ màn TNV mở phía trước, chưa coi nhận nền/khóa máy là đã đạt. Bản cloud cần Internet. Nếu mạng lỗi khi trình, dùng video đã ghi và nói rõ đó là bản ghi.
+Tập một vòng theo [runbook](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md) trước, rồi mới thêm tình huống tranh ca/mất mạng. Không dùng hồ sơ thật. S22+ đã nhận chuông/rung khi Home và vuốt đóng ở bản 0.4.27; GPS/chuông/rung vẫn phải kiểm tra trên từng máy khác. Bản cloud cần Internet. Nếu mạng lỗi khi trình, dùng video đã ghi và nói rõ đó là bản ghi.
 
 ## 5. Kiểm thử, xem xét và góp ý
 

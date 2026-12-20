@@ -1,5 +1,13 @@
 # EHIS — Lab notes
 
+## 2026-12-20 — đồng bộ nội dung dự án và hướng dẫn nhóm với bản 0.4.27
+
+- Rà soát source `main` sạch ở commit `841bd8d` cùng `app.json`, lab note phát hành 09/12 và các trang bắt đầu/trạng thái. Phát hiện trang link nhóm còn giới thiệu APK 0.4.23, trang cài điện thoại còn trỏ 0.4.21 và quy trình người giới thiệu đã bỏ; `STATUS.md` còn ghi bước phát hành và thử S22+ như việc chưa làm.
+- Đồng bộ [TEAM_LINKS.md](demo/TEAM_LINKS.md), [START_HERE_DEMO.md](START_HERE_DEMO.md), [PHONE_INSTALL_AND_LAUNCH.md](operations/PHONE_INSTALL_AND_LAUNCH.md) và [STATUS.md](STATUS.md) về bản đã kiểm chứng 0.4.27 / code 25. Link cài cố định và QR lấy từ trang `/install`; tách rõ kết quả thử một S22+ ngày 09/12 với các việc còn mở trên nhiều máy, 30 phút tự hoàn tất thực tế và điều kiện vận hành cấp cứu.
+- Sửa câu giới thiệu trước khi tạo QR ở [patient.tsx](../frontend/app/src/app/patient.tsx): nói đúng rằng bệnh nền/dị ứng tự khai hiện trên lời mời tới tình nguyện viên và họ tên/liên hệ chỉ hiện sau nhận ca; bỏ hướng dẫn tắt chia sẻ vốn không còn nút tương ứng. Không đổi API, dữ liệu hay quyền truy cập.
+- Chuẩn bị Android `0.4.28 / versionCode 26` cho đúng quy tắc mỗi lần đổi app phải có APK và QR tải tương ứng. Chưa phát hành OTA/APK/web ở thời điểm ghi dòng này; bản đang phục vụ vẫn là 0.4.27 đã xác minh 09/12. Không đánh dấu điện thoại đã cập nhật khi chưa cài và đối chiếu trên máy.
+- Kiểm tra source sau sửa: `npm run check` PASS (54 tài liệu, 460 liên kết tương đối và 9 anchor; app/web typecheck và lint; 36/36 backend unit, 71/71 hành vi client). `npm run cloud:probe` PASS với backend 0.4.27. Chưa lặp UAT nhiều máy hoặc ca thật trong phiên này.
+
 ## 2026-12-09 — hoàn tất APK 0.4.27 / code 25, cài trực tiếp lên S22+ và nghiệm thu thực tế
 
 - Sau khi kiểm thử toàn bộ (`npm run check`, `npm run test:product` 16/16 Playwright và `npm run test:integration` đạt 100%) trên commit `019ae92`, nâng phiên bản lên `0.4.27` / `versionCode 25` (commit `d4529c8`) và triển khai tuần tự Backend → EAS APK/QR → Firebase Hosting → cài trực tiếp lên Samsung S22+ (`SM_S906E`) qua USB. Không thay đổi billing, IAM, keystore hay tạo khóa mới.
