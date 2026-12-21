@@ -1,6 +1,6 @@
 # EHIS — thành viên mới bắt đầu từ đây
 
-Cập nhật nội dung 20/12/2026; bản phần mềm được xác minh gần nhất ngày 09/12/2026. Dành cho cả thành viên chưa rành lập trình. [Trang link chung của nhóm](demo/TEAM_LINKS.md) · [Danh mục đầy đủ theo tám nhóm](README.md) · [Tra phiên bản](STATUS.md).
+Cập nhật nội dung 21/12/2026: bản bàn giao Android 0.4.28 / code 26 đã có APK và QR; nghiệm thu máy thật gần nhất là 0.4.27 trên S22+ ngày 09/12. Dành cho cả thành viên chưa rành lập trình. [Trang link chung của nhóm](demo/TEAM_LINKS.md) · [Danh mục đầy đủ theo tám nhóm](README.md) · [Tra phiên bản](STATUS.md).
 
 **Thứ tự đọc trang này:** [1. Mục tiêu](#muc-tieu) → [2. Hiểu hệ thống](#he-thong) → [3. Chuẩn bị](#chuan-bi) → [4. Chạy demo](#chay-demo) → [5. Kiểm tra](#kiem-tra) → [6. Làm tiếp](#lam-tiep).
 

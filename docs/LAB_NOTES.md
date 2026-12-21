@@ -1,5 +1,14 @@
 # EHIS — Lab notes
 
+## 2026-12-21 — chốt mốc bàn giao 0.4.28 và thống nhất link tải cho nhóm
+
+- Theo yêu cầu cập nhật hoạt động/chốt dự án, đọc lại lab note, STATUS và Git trước khi thao tác. Xác nhận bản Android 0.4.28 / code 26 đã phát hành ở commit `e0f0217`, local `main` khớp `origin/main` sau `git fetch origin`. Không tạo thêm build vì đã có APK 0.4.28 được xác minh.
+- Sửa các đầu mối còn ghi bản tải 0.4.27 hoặc “0.4.28 đang chuẩn bị”: [TEAM_LINKS](demo/TEAM_LINKS.md), [cài điện thoại](operations/PHONE_INSTALL_AND_LAUNCH.md), [phát hành](operations/MOBILE_RELEASES.md), [bắt đầu](START_HERE_DEMO.md) và [STATUS](STATUS.md). Các hướng dẫn tải dẫn về một trang cố định `/install`; cấu hình APK/QR hiện hành vẫn là nguồn đã phát hành, không sao chép mã QR sang nơi khác.
+- Kiểm tra trực tiếp ngày 21/12: `cloud:probe` PASS (backend đúng project, API không đăng nhập bị từ chối); `verify-cloud-artifacts.cjs` PASS 37 tệp HTML/JS/CSS và 4 lượt QR khớp byte. Tải APK trực tiếp nhận HTTP 200, đúng 103,031,737 byte và SHA-256 `f12da2eafa2160269b6881acb56eed62ff7f58a2fc8d982bbf5aa01e957919b6`.
+- Chỉ sửa tài liệu, không đổi source ứng dụng/backend, dữ liệu, quyền hay billing. Không phát hành APK/OTA/web mới trong phiên này. Giữ nguyên bằng chứng máy thật gần nhất là S22+ với 0.4.27 ngày 09/12; 0.4.28 chưa được cài/kiểm tra trên điện thoại trong lượt bàn giao này.
+- Chốt phạm vi bàn giao phần mềm 0.4.28 cho nhóm nghiệm thu có kiểm soát. Việc còn mở giữ tại STATUS: cài và kiểm tra 0.4.28 trên nhiều Android/mạng, chờ thực tế đủ 30 phút tự hoàn tất, xác nhận quy trình chuyên môn/đầu mối trực và theo dõi vận hành trước pilot ca thật. Không đánh dấu dự án đã nghiệm thu lâm sàng.
+- Kiểm tra tài liệu sau chỉnh sửa: `npm run check:repo` PASS (54 tài liệu, 50 mục danh mục, 467 liên kết tương đối, 10 anchor); `git diff --check` PASS. Không chạy lại bộ kiểm thử nghiệp vụ vì phiên này chỉ chỉnh tài liệu; kết quả kiểm thử mã giữ đúng các mốc đã ghi trước.
+
 ## 2026-12-20 — hoàn tất APK 0.4.28 / code 26, cập nhật Hosting và QR tải tương ứng
 
 - Theo xác nhận của chủ dự án, đẩy commit `198ec0d` lên `origin/main` (đồng bộ hướng dẫn nhóm và sửa câu giải thích trước khi tạo QR ở `patient.tsx`) và phát hành Android **0.4.28 / versionCode 26** khớp đúng bản thay đổi app. Không thay đổi backend (`0.4.27` `dpl_7nWRm3yDFC2XZYAVW6VSzenRPkC7`, `npm run cloud:probe` PASS), không thay billing, IAM hay keystore.

@@ -1,6 +1,8 @@
 # EHIS — bản đang dùng và việc tiếp theo
 
-Cập nhật 20/12/2026 theo bản phát hành Android **0.4.28 / code 26** (backend và luồng điều phối giữ nguyên 0.4.27). Đây là trang tra **hiện hành**. [Bắt đầu cho nhóm](START_HERE_DEMO.md) · [Tất cả tài liệu](README.md) · [Lab note](LAB_NOTES.md).
+Cập nhật 21/12/2026, chốt mốc bàn giao Android **0.4.28 / code 26** (backend và luồng điều phối giữ nguyên 0.4.27). Đây là trang tra **hiện hành**. [Bắt đầu cho nhóm](START_HERE_DEMO.md) · [Tất cả tài liệu](README.md) · [Lab note](LAB_NOTES.md).
+
+**Mốc bàn giao phần mềm:** source đã đồng bộ GitHub; APK, link tải và QR 0.4.28 đã phát hành. Ngày 21/12 đã tải lại APK để kiểm tra dung lượng/SHA-256, đối chiếu 37 tệp web và 4 QR trên cloud, kiểm tra backend đúng project và từ chối truy cập không đăng nhập. Có thể bàn giao cho nhóm chạy nghiệm thu có kiểm soát; các việc ở mục 4 vẫn cần hoàn tất trước pilot ca thật.
 
 ## 1. Phân biệt các bản
 
@@ -30,6 +32,7 @@ Cập nhật 20/12/2026 theo bản phát hành Android **0.4.28 / code 26** (bac
 
 ## 3. Đã kiểm ở đâu?
 
+- [Lab note 21/12](LAB_NOTES.md): kiểm tra lại bản phát hành 0.4.28 đang phục vụ; chỉ cập nhật tài liệu bàn giao, không tạo APK/OTA mới và không thay logic app/backend. Chưa kiểm tra cài APK 0.4.28 trên điện thoại trong lượt này.
 - [Lab note 09/12](LAB_NOTES.md): source 0.4.27 qua `npm run check`, `npm run test:product` (16/16 bài giao diện) và `npm run test:integration`; backend, Hosting, APK và QR được đối chiếu sau triển khai.
 - APK 0.4.27 cài trực tiếp trên một Samsung S22+: ca khi mở app, bấm Home và vuốt đóng đều nhận thông báo; đã kiểm cảnh báo bệnh nền/dị ứng, khoảng cách tới điểm đặt và hoàn tất ca. Ghi nhận 0 crash trong phiên đó. Đây là dữ liệu hư cấu, một thiết bị và thời gian thử hữu hạn.
 - [Bằng chứng cloud 11/11](testing/verification/CLOUD_UAT_2026_11_11.md) và [rà soát phần mềm 24/11](testing/verification/SYSTEM_REVIEW_2026_11_24.md) là các mốc lịch sử; không dùng chúng để suy kết quả cho bản APK 0.4.27.

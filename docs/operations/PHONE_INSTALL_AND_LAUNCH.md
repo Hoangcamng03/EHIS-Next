@@ -1,6 +1,6 @@
 # Cài trên điện thoại — dành cho người sử dụng thử
 
-**Android hiện hành: [trang APK và QR 0.4.27 / code 25](https://ehis-next-20261021-hc03.web.app/install).** [Tải APK trực tiếp](https://expo.dev/artifacts/eas/r9sCUGcFbZBQQbFDJVit1bhpbIeb5I-RyY9sPccY4fM.apk). Cài đè sau khi hoàn tất ca và tắt Sẵn sàng; giữ dữ liệu đăng nhập. Bản này đã được cài và kiểm tra trên Samsung S22+ ngày 09/12/2026; [phạm vi kiểm chứng và phần còn thiếu](../STATUS.md). [QR tải app](../../frontend/web/public/ehis-download-qr.png).
+**Android hiện hành: [trang APK và QR 0.4.28 / code 26](https://ehis-next-20261021-hc03.web.app/install).** Trang cài luôn cung cấp APK và QR khớp cùng một bản; [trạng thái phát hành](../STATUS.md) là đầu mối tra phiên bản. Cài đè sau khi hoàn tất ca và tắt Sẵn sàng; giữ dữ liệu đăng nhập. APK 0.4.28 đã được kiểm tra tệp và web/QR; nghiệm thu Samsung S22+ gần nhất là bản 0.4.27 ngày 09/12/2026, chưa chứng minh 0.4.28 đã được cài trên máy. [QR tải app](../../frontend/web/public/ehis-download-qr.png).
 
 ## 1. Chọn cách mở
 

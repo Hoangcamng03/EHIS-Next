@@ -12,7 +12,7 @@ Gửi link trang này cho thành viên mới. Đọc từ mục 1 đến 4 để
 
 [Bộ dữ liệu và UAT cloud mới11/11](../testing/verification/CLOUD_UAT_2026_11_11.md) · [Tài khoản UAT riêng](https://github.com/Hoangcamng03/EHIS-Next-Team-Access/blob/main/README.md). Ảnh mới dùng hồ sơ hư cấu trên Firebase thật; tra phần chưa thử trước khi báo cáo nghiệm thu.
 
-> **Bản Android hiện hành: 0.4.27 / code 25.** [Trang cài và QR](https://ehis-next-20261021-hc03.web.app/install) · [APK trực tiếp](https://expo.dev/artifacts/eas/r9sCUGcFbZBQQbFDJVit1bhpbIeb5I-RyY9sPccY4fM.apk) · [Phạm vi nghiệm thu S22+](../STATUS.md). Hoàn tất ca và tắt Sẵn sàng trước khi cài đè; không gỡ app/xóa dữ liệu. iPhone dùng bản web, không cài APK.
+> **Bản Android bàn giao: 0.4.28 / code 26.** [Trang cài và QR mới nhất](https://ehis-next-20261021-hc03.web.app/install) · [Phạm vi kiểm chứng và việc còn mở](../STATUS.md). APK và QR đã được đối chiếu lại ngày 21/12/2026; bản 0.4.28 chưa cài thử trên điện thoại trong lượt bàn giao này. Hoàn tất ca và tắt Sẵn sàng trước khi cài đè; không gỡ app/xóa dữ liệu. iPhone dùng bản web, không cài APK.
 
 ## 1. Bắt đầu theo thứ tự
 

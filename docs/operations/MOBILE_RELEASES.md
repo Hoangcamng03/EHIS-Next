@@ -2,7 +2,7 @@
 
 ## 1. Xác định phiên bản và phạm vi
 
-Xem [STATUS](../STATUS.md) và [LAB_NOTES](../LAB_NOTES.md) để lấy mốc đang bàn giao; không suy ra phiên bản từ lịch sử build. Bản đã kiểm chứng gần nhất tính đến 20/12/2026 là Android 0.4.27 / code 25 trên một Samsung S22+. Bản 0.4.28 đang chuẩn bị; chỉ gọi là đã phát hành khi APK, QR và trang cài được kiểm tra trên cloud.
+Xem [STATUS](../STATUS.md) và [LAB_NOTES](../LAB_NOTES.md) để lấy mốc đang bàn giao; không suy ra phiên bản từ lịch sử build. Android 0.4.28 / code 26 đã phát hành ngày 20/12/2026, APK và web/QR được đối chiếu lại ngày 21/12. Nghiệm thu máy thật gần nhất là 0.4.27 / code 25 trên một Samsung S22+; cần cài và thử riêng bản 0.4.28.
 
 Phát hành Android diễn tập theo thứ tự kiểm tra source → tăng phiên bản và `versionCode` → commit → build APK → xác minh APK → tạo QR từ đúng link APK → deploy trang cài → kiểm tra cloud → cài và thử trên từng máy. Không suy việc cập nhật source là điện thoại đã cập nhật. Không dùng `release:preview` như bước mặc định vì helper có thể phát hành OTA ngoài phạm vi APK/QR.
 
